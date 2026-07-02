@@ -2,6 +2,7 @@
 <html lang="sk">
 
 <head>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Tomi Štúdio | Pánske kaderníctvo a Barber Levoča</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -10,7 +11,7 @@
 
   <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700&subset=latin-ext" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Sacramento&subset=latin-ext&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Yuyu+Short&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&subset=latin-ext&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&subset=latin-ext&display=swap"
     rel="stylesheet">
 
@@ -39,15 +40,58 @@
     }
 
     .site-hero.overlay h1.hero-title {
-      font-family: 'Yuyu Short', sans-serif !important;
-      font-size: 90px !important;
+      font-family: 'Caveat', cursive !important;
+      font-weight: 700 !important;
+      font-size: 110px !important;
       color: #fff !important;
       line-height: 1.2 !important;
       margin-bottom: 20px !important;
-      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5) !important;
       text-transform: none !important;
       /* Keep original casing */
     }
+
+    .hero-title .letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(-100px) rotate(-15deg);
+      
+      /* Beautiful 3D Text Shadow */
+      text-shadow: 
+        1px 1px 0px rgba(0, 0, 0, 0.2),
+        2px 2px 1px rgba(0, 0, 0, 0.3),
+        3px 3px 2px rgba(0, 0, 0, 0.35),
+        4px 4px 3px rgba(0, 0, 0, 0.4),
+        5px 5px 15px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    /* Wait for parent element-animate class to trigger */
+    .element-animated .hero-title .letter {
+      animation: fallLetter 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .hero-title .letter-space {
+      display: inline-block;
+      width: 0.3em;
+    }
+
+    @keyframes fallLetter {
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    .hero-title .letter:nth-child(1) { animation-delay: 0.1s; }
+    .hero-title .letter:nth-child(2) { animation-delay: 0.18s; }
+    .hero-title .letter:nth-child(3) { animation-delay: 0.26s; }
+    .hero-title .letter:nth-child(4) { animation-delay: 0.34s; }
+    /* Child 5 is letter-space */
+    .hero-title .letter:nth-child(6) { animation-delay: 0.42s; }
+    .hero-title .letter:nth-child(7) { animation-delay: 0.5s; }
+    .hero-title .letter:nth-child(8) { animation-delay: 0.58s; }
+    .hero-title .letter:nth-child(9) { animation-delay: 0.66s; }
+    .hero-title .letter:nth-child(10) { animation-delay: 0.74s; }
+    .hero-title .letter:nth-child(11) { animation-delay: 0.82s; }
 
     @media (max-width: 768px) {
       .site-hero.overlay h1.hero-title {
@@ -271,7 +315,7 @@
       <div class="row align-items-center site-hero-inner justify-content-center">
         <div class="col-md-8 text-center">
           <div class="mb-5 element-animate">
-            <h1 class="hero-title">Tomi Studio</h1>
+            <h1 class="hero-title"><span class="letter">T</span><span class="letter">o</span><span class="letter">m</span><span class="letter">i</span><span class="letter-space">&nbsp;</span><span class="letter">S</span><span class="letter">t</span><span class="letter">u</span><span class="letter">d</span><span class="letter">i</span><span class="letter">o</span></h1>
             <p class="lead">Profesionálne pánske kaderníctvo a holičstvo v Levoči</p>
           </div>
         </div>
