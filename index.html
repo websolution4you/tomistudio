@@ -276,6 +276,20 @@
         color: #ff3b30 !important;
         font-weight: bold !important;
       }
+      
+      /* Responsive navbar logo */
+      .navbar-logo {
+        height: 50px;
+        width: auto;
+        vertical-align: middle;
+        transition: all 0.3s ease;
+      }
+
+      @media (min-width: 768px) {
+        .navbar-logo {
+          height: 80px;
+        }
+      }
   </style>
 </head>
 
@@ -284,7 +298,9 @@
   <header role="banner">
     <nav class="navbar navbar-expand-md navbar-dark bg-light">
       <div class="container">
-        <a class="navbar-brand" href="index.html">Tomi Studio</a>
+        <a class="navbar-brand" href="index.html">
+          <img src="images/logo.jpeg" alt="Tomi Studio" class="navbar-logo">
+        </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample05"
           aria-controls="navbarsExample05" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
@@ -574,6 +590,37 @@
           $('.navbar-collapse').collapse('hide');
         }
       });
+    });
+
+    // Make logo background transparent on all screen sizes
+    $(window).on('load', function() {
+      const img = document.querySelector('.navbar-logo');
+      if (!img) return;
+      
+      const tempImg = new Image();
+      tempImg.src = img.src;
+      tempImg.onload = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = tempImg.width;
+        canvas.height = tempImg.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(tempImg, 0, 0);
+        
+        try {
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imgData.data;
+          for (let i = 0; i < data.length; i += 4) {
+            // Convert dark background pixels to transparent
+            if (data[i] < 60 && data[i+1] < 60 && data[i+2] < 60) {
+              data[i+3] = 0;
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          img.src = canvas.toDataURL('image/png');
+        } catch (e) {
+          console.error("Failed to process logo transparency:", e);
+        }
+      };
     });
   </script>
 </body>
